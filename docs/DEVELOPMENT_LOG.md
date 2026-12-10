@@ -2,6 +2,15 @@
 
 Newest first. All balances and transactions are simulated (frontend prototype).
 
+## Patch 5 (payment states, notifications, activity)
+- Payment results: Success, Pending, Failed. Pending shows a waiting screen; Check status resolves it after about 5 seconds (demo), Cancel ends it, and it expires after 2 minutes. Failed shows the reason and Try again. No money moves until a payment succeeds.
+- Failed and pending attempts are stored separately (`S.attempts`) so they never count toward earnings, tiers or reports. They show in Activity with status colours and reopen from there; Home shows a card for a pending payment.
+- Offline banner appears when the device goes offline (or via the Profile demo switch) and blocks new payments.
+- Notifications inbox (bell icon) per role with unread badge: payments, failures, float requests and approvals, payouts, bonus moves.
+- Rider Activity: this-month summary (swaps, spent, cashback), search by station, battery ID or receipt number, and All/Paid/Pending/Failed filter.
+- Profile has demo controls: force the next payment result (Success, Pending, Failed, Random) and simulate offline.
+- Tested with jsdom (22 checks for this patch plus the earlier role and payment tests). Not yet checked on real devices.
+
 ## Patch 4 (more roles, float flow, payouts, roadmap)
 - New roles: Float provider, Distributor, Fleet owner (switch in Profile). Profile now lists all 7 demo roles.
 - Float flow: agent taps Get float (UGX 500,000 request), provider approves or declines, approval moves money from the provider pool to the agent's float. Provider can add float to the pool.

@@ -15,7 +15,7 @@ Phase 1 = frontend only (HTML/CSS/JS) simulating the future backend. Owner stack
 - `index.html` shell: `.device` wrapper (centered phone frame on screens 700px+), auth, app, tab bar, pay sheet, toast, `#print` area
 - `app.css` teal fintech look (#1f6f6b to #2f8a85), amber #f5b50a accent, font Sora. Keep the global `[hidden]{display:none!important}` rule.
 - `app.js` state, `split()` engine, role views, sign-in, pay sheet (scan, select, review, PIN, processing, success, receipt)
-- `docs/DEVELOPMENT_LOG.md` running record. State lives in localStorage key `zingapay_v4` (Admin: Reset demo data clears it).
+- `docs/DEVELOPMENT_LOG.md` running record. State lives in localStorage key `zingapay_v5` (Admin: Reset demo data clears it).
 
 ## UI rules (user decisions)
 - NO emojis anywhere. Use the inline SVG icon set `D` / `I(name)` in app.js (add new icons there).
@@ -34,13 +34,16 @@ Agents also earn 0.8% on each float load. `split(amount, mine)` is the single so
 - Pay: scan station QR (simulated scan or type a station code such as WGY-01) with battery returned/issued IDs, or pick a station manually, then amount, optional bonus credit, review with chain split, Salamtel PIN, success, receipt (share text, Save as PDF via browser print)
 - Agent: float, load rider, request float from provider, commissions, withdraw. Station: payments with battery IDs, withdraw
 - Float provider: pool, approve or decline agent float requests, add float, withdraw. Distributor: agents list, earnings, withdraw. Fleet owner: bikes and earnings per bike, withdraw
+- Payment outcomes: success, pending (check status after a few seconds, auto-expires after 2 minutes, cancel), failed (retry). Failed and pending payments live in `S.attempts`, never in the ledger, so they never affect earnings. Profile has demo controls to force the next result and to simulate offline.
+- Notifications: per-role inbox from the bell icon with an unread badge. Rider Activity has a monthly summary, search and status filter
 - Admin: rate sliders (all 7 shares), payouts per party, reset
 - Roles are switched in Profile (demo only). Payouts use `earned(role) - paid(role)` with a UGX 500 demo minimum (`MINPAY`)
 
 ## What is left
-See docs/ROADMAP.md (checklist with patch numbers, definition of done and owner decisions). Next: Patch 5 = pending/failed payments, retry, offline banner, notifications inbox, rider activity filter.
+See docs/ROADMAP.md (checklist with patch numbers, definition of done and owner decisions). Next: Patch 6 = admin transaction monitor (search, filters, flags, per-transaction allocation view) and user management (F16, F17).
 
 ## Changelog
+- Patch 5: pending/failed/timed-out Salamtel states with retry and cancel; offline banner that blocks payments; notifications inbox with badge; rider activity search, filter and monthly summary; storage key zingapay_v5.
 - Patch 4: float provider, distributor and fleet-owner roles; agent float requests approved by the provider; payouts to Salamtel for all earning roles; float provider share (0.2%) added so the pool is now 7%; seeded 24 demo swaps; docs/ROADMAP.md added; storage key zingapay_v4.
 - Patch 3: rebrand to ZingaPay (storage key zingapay_v3, referral prefix ZP); QR scan step with station codes; battery returned/issued IDs on each swap; swap receipts (view from success screen or Activity, share, print to PDF); station payments show battery ID.
 - Patch 2.1: `[hidden]` fix so the sign-in overlay closes; centered phone frame on desktop; Enter submits sign-in.

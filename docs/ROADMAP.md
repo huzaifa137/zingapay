@@ -7,7 +7,7 @@ Legend: [x] done, [ ] not started. P# = the patch planned to deliver it.
 
 | Phase | Items done | Status |
 |---|---|---|
-| 1. Frontend prototype (v1.0) | 12 of 23 | In progress (Patch 4 complete) |
+| 1. Frontend prototype (v1.0) | 15 of 23 | In progress (Patch 5 complete) |
 | 2. Backend foundation (Laravel) | 0 of 8 | Not started |
 | 3. Salamtel integration | 0 of 6 | Not started |
 | 4. Security, compliance, QA | 0 of 6 | Not started |
@@ -39,9 +39,9 @@ Legend: [x] done, [ ] not started. P# = the patch planned to deliver it.
 - [x] F10 Payouts to Salamtel for every earning role (P4)
 - [x] F11 Station payments view with battery IDs (P1, P3)
 - [x] F12 Admin: pool and share configuration, payout totals (P1)
-- [ ] F13 Pending, failed and timed-out Salamtel payments, retry, offline banner (P5)
-- [ ] F14 Notifications inbox: payments, bonuses, float approvals, payouts (P5)
-- [ ] F15 Rider activity search and filter, monthly savings summary (P5)
+- [x] F13 Pending, failed and timed-out Salamtel payments, retry, cancel, offline banner (P5)
+- [x] F14 Notifications inbox with unread badge: payments, bonuses, float requests and approvals, payouts (P5)
+- [x] F15 Rider activity search and status filter, monthly summary (P5)
 - [ ] F16 Admin transaction monitor: search, filters, status, suspicious flags, per-transaction allocation view (P6)
 - [ ] F17 Admin user management: onboard agents, stations, providers; suspend or activate; role assignment (P6)
 - [ ] F18 Reports and charts for admin, agent and station; CSV export (P7)
