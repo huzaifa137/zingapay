@@ -2,6 +2,15 @@
 
 Newest first. All balances and transactions are simulated (frontend prototype).
 
+## Patch 7 (reports, CSV, station QR, reconciliation)
+- Admin Reports: period filter, totals (swaps, volume, average, platform share, paid to chain, failed and pending), volume by day, volume by station, earnings by party, daily reconciliation card. Export CSV for transactions (with flags and every party share), earnings by party and reconciliation. Rates is now opened from Overview.
+- Agent Reports (replaces the Loads list tab, list kept below): loads, amount loaded, commission, swap commission by day, earnings split, CSV. Loads now store `ts`.
+- Station Payments: today summary, volume by day, CSV. New Reconcile tab: ZingaPay count, amount, commission and Salamtel reference check against the staff's battery count; Close day locks the result, a difference notifies the admin.
+- Station QR: `qrSVG()` is a small self-contained encoder (version 1, level M, byte mode, up to 14 characters, best mask by penalty score). Payload is `ZP:<code>`. Verified by decoding all three station codes with OpenCV. The rider scan box accepts the payload.
+- Charts are inline SVG with no libraries, so they work offline. All text inserted into charts and CSV is escaped.
+- Known limits: reports use only the data on this device; seeded swaps cover about 34 hours so the 7-day chart has two or three bars; only the demo station can close a day; QR cannot encode station codes over 14 characters (shows a message); printing uses the browser print dialog.
+- Tested with jsdom (26 checks for this patch: charts, period filter, all five CSV exports, CSV escaping, agent and station reports, QR sheet and print, reconciliation matched and variance, admin visibility, scan payload) plus the 43 earlier checks. Not yet checked on real devices.
+
 ## Patch 6 (admin monitor and user management)
 - Admin nav is now Overview, Monitor, Users, Rates, Profile.
 - Monitor: lists paid, pending and failed swaps together (`allTx()`), search by receipt no., rider, station or battery ID, status chips including Flagged, station chips. Tapping a row opens the transaction sheet with details, why it is flagged, who earned what and the total allocated. Pending and failed items show that no money moved.

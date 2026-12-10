@@ -7,7 +7,7 @@ Legend: [x] done, [ ] not started. P# = the patch planned to deliver it.
 
 | Phase | Items done | Status |
 |---|---|---|
-| 1. Frontend prototype (v1.0) | 17 of 23 | In progress (Patch 6 complete) |
+| 1. Frontend prototype (v1.0) | 19 of 23 | In progress (Patch 7 complete) |
 | 2. Backend foundation (Laravel) | 0 of 8 | Not started |
 | 3. Salamtel integration | 0 of 6 | Not started |
 | 4. Security, compliance, QA | 0 of 6 | Not started |
@@ -44,8 +44,8 @@ Legend: [x] done, [ ] not started. P# = the patch planned to deliver it.
 - [x] F15 Rider activity search and status filter, monthly summary (P5)
 - [x] F16 Admin transaction monitor: search, filters, status, suspicious flags, per-transaction allocation view (P6)
 - [x] F17 Admin user management: onboard agents, stations, providers; suspend or activate; role assignment (P6)
-- [ ] F18 Reports and charts for admin, agent and station; CSV export (P7)
-- [ ] F19 Station QR display and daily reconciliation view (P7)
+- [x] F18 Reports and charts for admin, agent and station; CSV export (P7)
+- [x] F19 Station QR display and daily reconciliation view (P7)
 - [ ] F20 Real camera QR scanning, installable PWA, offline shell, low-data mode (P8)
 - [ ] F21 Luganda (and optionally Swahili) translations (P9)
 - [ ] F22 Accessibility and QA pass, real-device testing, split code into README structure (P10)

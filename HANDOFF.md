@@ -15,7 +15,7 @@ Phase 1 = frontend only (HTML/CSS/JS) simulating the future backend. Owner stack
 - `index.html` shell: `.device` wrapper (centered phone frame on screens 700px+), auth, app, tab bar, pay sheet, toast, `#print` area
 - `app.css` teal fintech look (#1f6f6b to #2f8a85), amber #f5b50a accent, font Sora. Keep the global `[hidden]{display:none!important}` rule.
 - `app.js` state, `split()` engine, role views, sign-in, pay sheet (scan, select, review, PIN, processing, success, receipt)
-- `docs/DEVELOPMENT_LOG.md` running record. State lives in localStorage key `zingapay_v6` (Admin: Reset demo data clears it).
+- `docs/DEVELOPMENT_LOG.md` running record. State lives in localStorage key `zingapay_v7` (Admin: Reset demo data clears it).
 
 ## UI rules (user decisions)
 - NO emojis anywhere. Use the inline SVG icon set `D` / `I(name)` in app.js (add new icons there).
@@ -38,13 +38,18 @@ Agents also earn 0.8% on each float load. `split(amount, mine)` is the single so
 - Notifications: per-role inbox from the bell icon with an unread badge. Rider Activity has a monthly summary, search and status filter
 - Admin: rate sliders (all 7 shares), payouts per party, reset. Overview has a Needs attention card (flagged, pending, failed, suspended users) and recent admin actions (`S.audit`).
 - Admin Monitor tab (F16): every swap including pending and failed (`allTx()`), search by receipt, rider, station or battery ID, status chips (All, Paid, Pending, Failed, Flagged) and station chips. Tap a row for the transaction sheet: details, flag reasons, per-party allocation (`splitHTML`) and total allocated. Auto flags in `flags()`: returned battery 80%+ charged, same rider+station+amount within 10 minutes, 3+ failed attempts in an hour. Admin can add or clear a manual flag (`S.flags[id]`).
+- Admin Reports tab (F18): period chips (All time, 24 hours, 7 days), totals, volume by day (SVG bar chart), volume by station, earnings by party, daily reconciliation status, CSV export (transactions, earnings by party, reconciliation). The old Rates tab is now reached from the Overview action button (`tab:rates`). Agent Reports tab: loads, commission, swap commission by day, earnings split, CSV. Station Payments tab: today summary, volume by day, CSV.
+- Station QR (F19): Show QR on the station home opens a real scannable QR (`qrSVG`, own encoder, version 1 level M, max 14 characters) with payload `ZP:<station code>` (for example `ZP:WGY-01`) and a Print button. The rider scan box accepts that payload or the bare code. The future camera scanner (F20) must read the same payload.
+- Station Reconcile tab (F19): pick Today, Yesterday or 2 days ago, compare ZingaPay payments, amount, commission and Salamtel references with the batteries the staff issued, then Close day (cannot be edited). Any difference notifies the admin; admin Reports lists station status (Matched, Variance, Open). Only the demo station (Wandegeya) can be closed.
+- CSV helper `csv()` quotes cells and prefixes `'` to text starting with = + - @ so spreadsheets cannot run formulas. Chart helpers: `barChart`, `hbars`, `byDay`.
 - Admin Users tab (F17): `S.users` (agent, station, provider, distributor, owner, rider), search and role chips, Add user sheet, user sheet with stats, role change and Suspend/Activate. A suspended station cannot take payments and a suspended agent cannot be approved float. All admin actions are logged to `S.audit`.
 - Roles are switched in Profile (demo only). Payouts use `earned(role) - paid(role)` with a UGX 500 demo minimum (`MINPAY`)
 
 ## What is left
-See docs/ROADMAP.md (checklist with patch numbers, definition of done and owner decisions). Next: Patch 7 = reports and charts for admin, agent and station with CSV export (F18), station QR display and daily reconciliation view (F19).
+See docs/ROADMAP.md (checklist with patch numbers, definition of done and owner decisions). Next: Patch 8 = real camera QR scanning, installable PWA with offline shell, low-data mode (F20).
 
 ## Changelog
+- Patch 7: reports and charts for admin, agent and station with CSV export; real scannable station QR with print; station daily reconciliation with admin visibility; nav changes (admin Rates tab replaced by Reports, agent Loads renamed Reports, station gets Reconcile); storage key zingapay_v7.
 - Patch 6: admin Monitor tab (search, status and station filters, suspicious flags, per-transaction allocation sheet, manual flag) and Users tab (add, search, role change, suspend/activate with effect on payments and float approval); admin overview attention card and audit log; seeded swaps now have receipt numbers, dates and rider names; storage key zingapay_v6.
 - Patch 5: pending/failed/timed-out Salamtel states with retry and cancel; offline banner that blocks payments; notifications inbox with badge; rider activity search, filter and monthly summary; storage key zingapay_v5.
 - Patch 4: float provider, distributor and fleet-owner roles; agent float requests approved by the provider; payouts to Salamtel for all earning roles; float provider share (0.2%) added so the pool is now 7%; seeded 24 demo swaps; docs/ROADMAP.md added; storage key zingapay_v4.
