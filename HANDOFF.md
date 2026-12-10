@@ -1,7 +1,7 @@
 # ZingaPay — Handoff for Claude agents
 
 Repo: https://github.com/huzaifa137/zingapay (public). Read README.md first, then this file, then docs/DEVELOPMENT_LOG.md.
-Update this file and the log after EVERY patch. Newest changelog entry goes first.
+Plan and progress: docs/ROADMAP.md (what remains until each phase is done). Update this file, the log AND the roadmap checkboxes after EVERY patch. Newest changelog entry goes first.
 
 ## Patch workflow (user decision)
 The owner applies updates with ONE git patch: clone the repo, make changes, then run `git add -N . && git diff > patch-NNN-name.patch` and hand over that file. The owner runs `git apply patch-NNN-name.patch`. Always check it with `git apply --check` on a fresh clone before delivering. Do not deliver zip files.
@@ -15,7 +15,7 @@ Phase 1 = frontend only (HTML/CSS/JS) simulating the future backend. Owner stack
 - `index.html` shell: `.device` wrapper (centered phone frame on screens 700px+), auth, app, tab bar, pay sheet, toast, `#print` area
 - `app.css` teal fintech look (#1f6f6b to #2f8a85), amber #f5b50a accent, font Sora. Keep the global `[hidden]{display:none!important}` rule.
 - `app.js` state, `split()` engine, role views, sign-in, pay sheet (scan, select, review, PIN, processing, success, receipt)
-- `docs/DEVELOPMENT_LOG.md` running record. State lives in localStorage key `zingapay_v3` (Admin: Reset demo data clears it).
+- `docs/DEVELOPMENT_LOG.md` running record. State lives in localStorage key `zingapay_v4` (Admin: Reset demo data clears it).
 
 ## UI rules (user decisions)
 - NO emojis anywhere. Use the inline SVG icon set `D` / `I(name)` in app.js (add new icons there).
@@ -23,7 +23,7 @@ Phase 1 = frontend only (HTML/CSS/JS) simulating the future backend. Owner stack
 - Brand: ZingaPay, tagline "Powering Every Journey."
 
 ## Chain & bonus model (% of swap amount, editable in Admin)
-Pool 6%. Defaults: rider 2, float agent 1, station 1.5, referrer 0.5, bike owner/fleet 0.5, distributor 0.3, platform keeps the rest.
+Pool 7%. Defaults: rider 2, float agent 1, station 1.5, referrer 0.5, bike owner/fleet 0.5, distributor 0.3, float provider 0.2, platform keeps the rest.
 Rider tiers add cashback: Silver (UGX 100K spent) +0.25, Gold (300K) +0.5.
 No referral code at sign-up means the referrer share goes to the platform. Referral code format `ZP` + last 4 digits of the referrer's phone.
 Agents also earn 0.8% on each float load. `split(amount, mine)` is the single source of truth; port it to a Laravel service.
@@ -32,17 +32,16 @@ Agents also earn 0.8% on each float load. `split(amount, mine)` is the single so
 - Sign-in: name, phone, OTP (any 6 digits), optional referral code
 - Rider: wallet, bonus, tiers, rewards, referral code, activity (tap a swap to open its receipt)
 - Pay: scan station QR (simulated scan or type a station code such as WGY-01) with battery returned/issued IDs, or pick a station manually, then amount, optional bonus credit, review with chain split, Salamtel PIN, success, receipt (share text, Save as PDF via browser print)
-- Agent: float, load rider, buy float, commissions. Station: payments with battery IDs. Admin: rate sliders, payouts, reset
+- Agent: float, load rider, request float from provider, commissions, withdraw. Station: payments with battery IDs, withdraw
+- Float provider: pool, approve or decline agent float requests, add float, withdraw. Distributor: agents list, earnings, withdraw. Fleet owner: bikes and earnings per bike, withdraw
+- Admin: rate sliders (all 7 shares), payouts per party, reset
+- Roles are switched in Profile (demo only). Payouts use `earned(role) - paid(role)` with a UGX 500 demo minimum (`MINPAY`)
 
-## Not built yet (suggested next patches)
-1. Float provider role and dashboard (README 5.3), distributor and fleet-owner dashboards, settlement/withdrawal history
-2. Failed/pending Salamtel states, retry, offline banner
-3. Real camera QR scanning (BarcodeDetector) instead of simulated scan; station QR display for operators
-4. Notifications, reports and analytics, search/filter on activity
-5. Luganda/Swahili labels, low-data mode
-6. Backend: Laravel API, ledger table (one row per party per payment), Salamtel webhook, idempotency keys
+## What is left
+See docs/ROADMAP.md (checklist with patch numbers, definition of done and owner decisions). Next: Patch 5 = pending/failed payments, retry, offline banner, notifications inbox, rider activity filter.
 
 ## Changelog
+- Patch 4: float provider, distributor and fleet-owner roles; agent float requests approved by the provider; payouts to Salamtel for all earning roles; float provider share (0.2%) added so the pool is now 7%; seeded 24 demo swaps; docs/ROADMAP.md added; storage key zingapay_v4.
 - Patch 3: rebrand to ZingaPay (storage key zingapay_v3, referral prefix ZP); QR scan step with station codes; battery returned/issued IDs on each swap; swap receipts (view from success screen or Activity, share, print to PDF); station payments show battery ID.
 - Patch 2.1: `[hidden]` fix so the sign-in overlay closes; centered phone frame on desktop; Enter submits sign-in.
 - Patch 2: teal fintech redesign, SVG icons, tab bar, sign-in with referral code.

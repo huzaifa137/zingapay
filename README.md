@@ -260,9 +260,9 @@ Future development priorities:
 - Real wallet and commission accounting.
 - Production security and deployment.
 
-### Prototype progress (as of Patch 3)
+### Prototype progress (as of Patch 4)
 
-Built and clickable: sign-in with referral code, rider wallet and rewards, QR/station-code scan with battery IDs, Salamtel payment simulation, swap receipts (share and print to PDF), agent float and rider loading, station payments, admin rate configuration. Not built yet: float provider, distributor and fleet-owner dashboards, notifications, reports, failed-payment states. See `HANDOFF.md` and `docs/DEVELOPMENT_LOG.md`.
+Built and clickable: sign-in with referral code, rider wallet and rewards, QR/station-code scan with battery IDs, Salamtel payment simulation, swap receipts, agent float and rider loading, float provider approvals, distributor and fleet-owner dashboards, payouts, station payments, admin rate configuration. The full checklist of what remains, with the definition of done for each phase, is in `docs/ROADMAP.md`.
 
 **Note:** Until backend and payment integrations are implemented and verified, all transactions, balances, commissions and rewards displayed in the prototype are illustrative and do not represent actual financial transactions.
 
