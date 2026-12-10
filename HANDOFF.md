@@ -15,7 +15,7 @@ Phase 1 = frontend only (HTML/CSS/JS) simulating the future backend. Owner stack
 - `index.html` shell: `.device` wrapper (centered phone frame on screens 700px+), auth, app, tab bar, pay sheet, toast, `#print` area
 - `app.css` teal fintech look (#1f6f6b to #2f8a85), amber #f5b50a accent, font Sora. Keep the global `[hidden]{display:none!important}` rule.
 - `app.js` state, `split()` engine, role views, sign-in, pay sheet (scan, select, review, PIN, processing, success, receipt)
-- `docs/DEVELOPMENT_LOG.md` running record. State lives in localStorage key `zingapay_v5` (Admin: Reset demo data clears it).
+- `docs/DEVELOPMENT_LOG.md` running record. State lives in localStorage key `zingapay_v6` (Admin: Reset demo data clears it).
 
 ## UI rules (user decisions)
 - NO emojis anywhere. Use the inline SVG icon set `D` / `I(name)` in app.js (add new icons there).
@@ -36,13 +36,16 @@ Agents also earn 0.8% on each float load. `split(amount, mine)` is the single so
 - Float provider: pool, approve or decline agent float requests, add float, withdraw. Distributor: agents list, earnings, withdraw. Fleet owner: bikes and earnings per bike, withdraw
 - Payment outcomes: success, pending (check status after a few seconds, auto-expires after 2 minutes, cancel), failed (retry). Failed and pending payments live in `S.attempts`, never in the ledger, so they never affect earnings. Profile has demo controls to force the next result and to simulate offline.
 - Notifications: per-role inbox from the bell icon with an unread badge. Rider Activity has a monthly summary, search and status filter
-- Admin: rate sliders (all 7 shares), payouts per party, reset
+- Admin: rate sliders (all 7 shares), payouts per party, reset. Overview has a Needs attention card (flagged, pending, failed, suspended users) and recent admin actions (`S.audit`).
+- Admin Monitor tab (F16): every swap including pending and failed (`allTx()`), search by receipt, rider, station or battery ID, status chips (All, Paid, Pending, Failed, Flagged) and station chips. Tap a row for the transaction sheet: details, flag reasons, per-party allocation (`splitHTML`) and total allocated. Auto flags in `flags()`: returned battery 80%+ charged, same rider+station+amount within 10 minutes, 3+ failed attempts in an hour. Admin can add or clear a manual flag (`S.flags[id]`).
+- Admin Users tab (F17): `S.users` (agent, station, provider, distributor, owner, rider), search and role chips, Add user sheet, user sheet with stats, role change and Suspend/Activate. A suspended station cannot take payments and a suspended agent cannot be approved float. All admin actions are logged to `S.audit`.
 - Roles are switched in Profile (demo only). Payouts use `earned(role) - paid(role)` with a UGX 500 demo minimum (`MINPAY`)
 
 ## What is left
-See docs/ROADMAP.md (checklist with patch numbers, definition of done and owner decisions). Next: Patch 6 = admin transaction monitor (search, filters, flags, per-transaction allocation view) and user management (F16, F17).
+See docs/ROADMAP.md (checklist with patch numbers, definition of done and owner decisions). Next: Patch 7 = reports and charts for admin, agent and station with CSV export (F18), station QR display and daily reconciliation view (F19).
 
 ## Changelog
+- Patch 6: admin Monitor tab (search, status and station filters, suspicious flags, per-transaction allocation sheet, manual flag) and Users tab (add, search, role change, suspend/activate with effect on payments and float approval); admin overview attention card and audit log; seeded swaps now have receipt numbers, dates and rider names; storage key zingapay_v6.
 - Patch 5: pending/failed/timed-out Salamtel states with retry and cancel; offline banner that blocks payments; notifications inbox with badge; rider activity search, filter and monthly summary; storage key zingapay_v5.
 - Patch 4: float provider, distributor and fleet-owner roles; agent float requests approved by the provider; payouts to Salamtel for all earning roles; float provider share (0.2%) added so the pool is now 7%; seeded 24 demo swaps; docs/ROADMAP.md added; storage key zingapay_v4.
 - Patch 3: rebrand to ZingaPay (storage key zingapay_v3, referral prefix ZP); QR scan step with station codes; battery returned/issued IDs on each swap; swap receipts (view from success screen or Activity, share, print to PDF); station payments show battery ID.

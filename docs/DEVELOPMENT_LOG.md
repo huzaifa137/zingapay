@@ -2,6 +2,16 @@
 
 Newest first. All balances and transactions are simulated (frontend prototype).
 
+## Patch 6 (admin monitor and user management)
+- Admin nav is now Overview, Monitor, Users, Rates, Profile.
+- Monitor: lists paid, pending and failed swaps together (`allTx()`), search by receipt no., rider, station or battery ID, status chips including Flagged, station chips. Tapping a row opens the transaction sheet with details, why it is flagged, who earned what and the total allocated. Pending and failed items show that no money moved.
+- Flags: automatic rules in `flags()` (returned battery already 80%+ charged, duplicate swap by the same rider at the same station and amount within 10 minutes, 3+ failed attempts within an hour) plus manual admin flags kept in `S.flags`. A new flagged swap notifies the admin inbox. Seeded demo swap 6 has a 92% charged returned battery so one flag shows on a fresh demo.
+- Users: `S.users` seeded with 12 demo users. Add user (name, Salamtel number, role, duplicate numbers blocked), search, role chips, user sheet with stats, role change, Suspend/Activate. Suspended station: riders cannot continue to review or retry a payment there. Suspended agent: provider cannot approve their float request.
+- Overview: Needs attention card (taps through to filtered Monitor) and Recent admin actions (`S.audit`, last 30).
+- Seeded demo swaps now carry receipt number, Salamtel ref, date and rider name so they can be searched and audited. Names typed by admins are HTML-escaped (`esc`). Storage key is `zingapay_v6` (old demo data is ignored).
+- Known limits: users are demo records separate from the signed-in demo user; roles switch via Profile, not per user account; no CSV export yet (Patch 7); flags from rules cannot be dismissed, only manual flags can be cleared.
+- Tested with jsdom (42 checks for this patch: seeded data, flag rule, filters and search, transaction sheet, manual flag, add/validate/duplicate user, role change, suspend station and agent effects, rider payment regression). Not yet checked on real devices.
+
 ## Patch 5 (payment states, notifications, activity)
 - Payment results: Success, Pending, Failed. Pending shows a waiting screen; Check status resolves it after about 5 seconds (demo), Cancel ends it, and it expires after 2 minutes. Failed shows the reason and Try again. No money moves until a payment succeeds.
 - Failed and pending attempts are stored separately (`S.attempts`) so they never count toward earnings, tiers or reports. They show in Activity with status colours and reopen from there; Home shows a card for a pending payment.
