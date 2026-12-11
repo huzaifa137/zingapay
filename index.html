@@ -11,16 +11,38 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="ZingaPay">
-<link rel="stylesheet" href="app.css"></head>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css"></head>
 <body>
+<a id="skip" class="skip" href="#app">Skip to main content</a>
 <div class="device">
-<div id="auth" class="auth" hidden></div>
+<main id="auth" class="auth" hidden></main>
 <div id="net" class="net" role="status" hidden></div>
-<div id="app"></div>
+<main id="app"></main>
 <nav id="nav" class="tabs" aria-label="Main" hidden></nav>
-<div id="sheet" class="sheet" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
-<div id="toast" class="toast" role="status"></div>
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="ZingaPay"><div class="panel" id="panel"></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </div>
 <div id="print"></div>
-<script src="i18n.js"></script>
-<script src="app.js"></script></body></html>
+<!-- Classic scripts, loaded in this order. They share one scope, so the order matters: see README section 13. -->
+<script src="js/i18n.js"></script>
+<script src="js/core.js"></script>
+<script src="js/prefs.js"></script>
+<script src="js/state.js"></script>
+<script src="js/rewards.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/wallets.js"></script>
+<script src="js/activity.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/support.js"></script>
+<script src="js/scanner.js"></script>
+<script src="js/pwa.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/payments.js"></script>
+<script src="js/a11y.js"></script>
+<script src="js/app.js"></script></body></html>

@@ -1,9 +1,13 @@
-/* ZingaPay service worker (Patch 8).
+/* ZingaPay service worker (Patch 9).
    Keeps the app shell on the phone so the app opens with no network and uses almost no data after the first visit.
    IMPORTANT: change VERSION in every patch that changes any shell file, otherwise phones keep the old copy. */
-const VERSION = 'zingapay-shell-v8';
+const VERSION = 'zingapay-shell-v9';
 const FONTS = 'zingapay-runtime-v1';
-const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'i18n.js', 'manifest.webmanifest',
+const SHELL = ['./', 'index.html', 'manifest.webmanifest',
+  'css/style.css', 'css/components.css', 'css/responsive.css',
+  'js/i18n.js', 'js/core.js', 'js/prefs.js', 'js/state.js', 'js/rewards.js', 'js/ui.js', 'js/wallets.js', 'js/activity.js',
+  'js/admin.js', 'js/qr.js', 'js/reports.js', 'js/dashboard.js', 'js/navigation.js', 'js/support.js', 'js/scanner.js',
+  'js/pwa.js', 'js/auth.js', 'js/payments.js', 'js/a11y.js', 'js/app.js',
   'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/icon-maskable-512.png', 'assets/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

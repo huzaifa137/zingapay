@@ -260,9 +260,9 @@ Future development priorities:
 - Real wallet and commission accounting.
 - Production security and deployment.
 
-### Prototype progress (as of Patch 8)
+### Prototype progress (as of Patch 9)
 
-Built and clickable: sign-in with referral code, rider wallet and rewards, QR/station-code scan with battery IDs, Salamtel payment simulation, swap receipts, agent float and rider loading, float provider approvals, distributor and fleet-owner dashboards, payouts, station payments, admin rate configuration, pending/failed payment handling with retry, offline banner, notifications, and rider activity search, and admin transaction monitor (search, filters, suspicious flags, allocation view) with user management (add, role change, suspend or activate), reports with charts and CSV export, a printable station QR, daily station reconciliation, a real camera QR scanner, an installable app that opens offline, low-data mode, Luganda and Swahili, Find agent, and Help and support. The full checklist of what remains, with the definition of done for each phase, is in `docs/ROADMAP.md`.
+Built and clickable: sign-in with referral code, rider wallet and rewards, QR/station-code scan with battery IDs, Salamtel payment simulation, swap receipts, agent float and rider loading, float provider approvals, distributor and fleet-owner dashboards, payouts, station payments, admin rate configuration, pending/failed payment handling with retry, offline banner, notifications, and rider activity search, and admin transaction monitor (search, filters, suspicious flags, allocation view) with user management (add, role change, suspend or activate), reports with charts and CSV export, a printable station QR, daily station reconciliation, a real camera QR scanner, an installable app that opens offline, low-data mode, Luganda and Swahili, Find agent, and Help and support, plus (Patch 9) an accessibility pass, a code split into modules, 240 automated checks, a demo script and a sign-off pack. The full checklist of what remains, with the definition of done for each phase, is in `docs/ROADMAP.md`.
 
 **Note:** Until backend and payment integrations are implemented and verified, all transactions, balances, commissions and rewards displayed in the prototype are illustrative and do not represent actual financial transactions.
 
@@ -328,7 +328,40 @@ ZINGAPAY/
 
 The actual directory structure may evolve as development progresses.
 
-**Current actual structure:** the prototype is flat (`index.html`, `app.css`, `app.js`, `i18n.js`, `sw.js`, `manifest.webmanifest`, `HANDOFF.md`, `README.md`) plus `assets/icons/`, `vendor/jsQR.min.js` and `docs/`. It will be split into the modules above as the code grows.
+**Current actual structure (Patch 9):** the code is split into the modules below. They are classic scripts that share one scope and load in the order listed in `index.html`, so do not reorder them.
+
+```text
+index.html                  shell, loads the files below in order
+manifest.webmanifest, sw.js installable app and offline shell (bump VERSION in sw.js every patch)
+css/   style.css            tokens, reset, layout, header, cards
+       components.css       buttons, forms, tab bar, sheets, pay flow, auth, scanner, help
+       responsive.css       desktop phone frame, print, small phones, reduced motion, high contrast
+js/    i18n.js              Luganda and Swahili text
+       core.js              icons, party colours, stations, nav, role labels
+       prefs.js             device settings, language tr()/tf(), low-data mode
+       state.js             demo state in localStorage
+       rewards.js           tiers, split() commission engine, demo seed data
+       ui.js                toast, rows, headers, tiles
+       wallets.js           earnings, payouts, float requests
+       activity.js          offline banner, notifications, rider activity
+       admin.js             monitor, flags, users, audit log
+       qr.js                station QR encoder
+       reports.js           reports, charts, CSV, reconciliation
+       dashboard.js         dashboards for every role
+       navigation.js        profile, render loop, action router
+       support.js           Find agent, Help and support
+       scanner.js           camera QR scanner
+       pwa.js               install prompt, service worker registration
+       auth.js              sign-in
+       payments.js          pay sheet, Salamtel states, settlement, receipts
+       a11y.js              focus, dialog and screen-reader support
+       app.js               start-up
+assets/icons/  vendor/jsQR.min.js
+tests/                      automated checks (cd tests && npm install && npm test)
+docs/                       ROADMAP, DEVELOPMENT_LOG, DEMO_SCRIPT, DEVICE_TEST_CHECKLIST, SIGNOFF, ACCESSIBILITY
+```
+
+The files are intentionally small classic scripts, not ES modules, so the app still opens by double-click and works with the simple service worker. When the Laravel back end arrives, `split()` in `js/rewards.js` is the function to port.
 
 ---
 

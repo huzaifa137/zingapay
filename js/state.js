@@ -1,0 +1,10 @@
+/* ZingaPay js/state.js: demo state (localStorage), formatting and id helpers. Loaded in order from index.html (classic scripts share one scope). */
+const SEEDU=()=>[['Grace N.','752410221','agent'],['Ivan K.','772903114','agent'],['Sarah A.','701558832','agent'],['Wandegeya Swap Hub','752100001','station'],['Ntinda Power Point','752100002','station'],['Kisementi Station','752100003','station'],['Kampala Float Ltd','772000555','provider'],['Mukono Distributors','701220077','distributor'],['Nakato Fleet Co','752444012','owner'],['Brian O.','752889100','rider'],['Fatuma N.','772615043','rider'],['Peter S.','701334829','rider']].map((u,i)=>({id:'U-'+(101+i),n:u[0],ph:u[1],role:u[2],st:'active',t:'Demo data'}));
+const def=()=>({user:null,role:'rider',tab:'home',pool:7,rates:{rider:2,agent:1,station:1.5,referrer:.5,owner:.5,distributor:.3,provider:.2},wallet:85000,bonus:4200,float:2000000,cashins:[],ledger:[],attempts:[],notes:[],sim:'ok',users:SEEDU(),flags:{},audit:[],recon:{},tickets:[],pfloat:10000000,payouts:[],reqs:[{id:'RQ-100',a:1,amt:400000,t:'08:40',st:'pending'}],agents:[{n:'You (demo agent)',riders:35,vol:0},{n:'Grace N.',riders:42,float:300000,vol:6400000},{n:'Ivan K.',riders:28,float:150000,vol:4100000},{n:'Sarah A.',riders:61,float:520000,vol:9800000}],fleet:[{plate:'UFB 214E'},{plate:'UGA 087K',rider:'Brian O.'},{plate:'UEC 551M',rider:'Fatuma N.'},{plate:'UFD 330T',rider:'Peter S.'}]});
+let S;try{S=JSON.parse(localStorage.getItem(K))||def()}catch(e){S=def()}
+const toTop=()=>{scrollTo(0,0);$('#app').scrollTo(0,0)};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const now=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+const rnd=n=>Math.floor(Math.random()*n),bat=()=>'BT-'+(10000+rnd(89999));
+const rid=()=>'ZP-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+(1000+rnd(8999)),sref=()=>'SLT'+(100000000+rnd(899999999));
+const stamp=ts=>new Date(ts||Date.now()).toLocaleString([],{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});

@@ -11,15 +11,15 @@ Mobile-first payment + bonus app for electric-motorcycle battery swaps in Uganda
 Riders pay via **Salamtel** (MTN/Airtel later). Each payment pays a bonus pool to everyone in the chain.
 Phase 1 = frontend only (HTML/CSS/JS) simulating the future backend. Owner stack: Laravel/Blade/MySQL/jQuery, so keep logic portable.
 
-## Files (flat layout for now)
-- `i18n.js` Luganda and Swahili text (`window.ZP_DICT`), keyed by the English string. `sw.js` service worker (bump `VERSION` every patch). `manifest.webmanifest`, `assets/icons/`, `vendor/jsQR.min.js`.
-- `index.html` shell: `.device` wrapper (centered phone frame on screens 700px+), auth, app, tab bar, pay sheet, toast, `#print` area
-- `app.css` teal fintech look (#1f6f6b to #2f8a85), amber #f5b50a accent, font Sora. Keep the global `[hidden]{display:none!important}` rule.
-- `app.js` state, `split()` engine, role views, sign-in, pay sheet (scan, select, review, PIN, processing, success, receipt)
-- `docs/DEVELOPMENT_LOG.md` running record. State lives in localStorage key `zingapay_v8` (device settings live in `zingapay_prefs`) (Admin: Reset demo data clears it).
+## Files (split into modules in Patch 9; full tree in README section 13)
+- `index.html` loads `css/style.css`, `components.css`, `responsive.css`, then `js/*.js` as classic scripts in a fixed order (they share one scope; do not reorder). `js/i18n.js` is Luganda and Swahili text (`window.ZP_DICT`, keyed by the English string). `sw.js` service worker: bump `VERSION` every patch and list every new file in `SHELL`. `tests/flows.test.js` fails if a script is missing from `SHELL`.
+- Where things are: `js/rewards.js` has `split()` (the commission engine), `js/payments.js` the pay sheet and receipts, `js/dashboard.js` every role's screens, `js/admin.js` monitor and users, `js/reports.js` charts and CSV, `js/a11y.js` focus and dialog behaviour, `js/app.js` start-up.
+- Look: teal fintech (#1f6f6b to #257872), amber #f5b50a accent, font Sora. Keep the global `[hidden]{display:none!important}` rule. Text colours must pass 4.5:1 (see docs/ACCESSIBILITY.md).
+- State lives in localStorage key `zingapay_v8` (device settings in `zingapay_prefs`). Admin: Reset demo data clears it.
+- Tests: `cd tests && npm install && npm test` (240 checks). Run before every patch and add checks for new behaviour.
 
 ## UI rules (user decisions)
-- NO emojis anywhere. Use the inline SVG icon set `D` / `I(name)` in app.js (add new icons there).
+- NO emojis anywhere. Use the inline SVG icon set `D` / `I(name)` in js/core.js (add new icons there).
 - Pattern: greeting header with balance + round action buttons, Services tile grid, white cards, bottom tab bar. Role switching is in the Profile tab (demo only).
 - Brand: ZingaPay, tagline "Powering Every Journey."
 
@@ -50,9 +50,10 @@ Agents also earn 0.8% on each float load. `split(amount, mine)` is the single so
 Every visible string for rider, agent, station and shared screens goes through `tr('English text')` or `tf('Text with {0}',value)`; add the Luganda and Swahili text to `i18n.js` in the same patch. For a notification that lands in a rider, agent or station inbox but is created by another role, use `tfn` instead of `tf`. Office roles (admin, provider, distributor, owner) are English only. Never name a local variable `tr` or `tf`.
 
 ## What is left
-See docs/ROADMAP.md (checklist with patch numbers, definition of done and owner decisions). Phase 1 is at 21 of 23. Next: Patch 9 = F22 accessibility and QA pass, real-device testing, split the code into the README structure; and F23 demo walkthrough script and owner sign-off. Open items from Patch 8 (native language review, support contact, real-device camera and install tests) are listed in the roadmap.
+Phase 1 (frontend) is build-complete at Patch 9 (23 of 23). Two owner gates remain and cannot be done by a developer: G1 real-device test run (docs/DEVICE_TEST_CHECKLIST.md) and G2 owner sign-off (docs/SIGNOFF.md). Also open: native review of Luganda and Kiswahili, `SUPPORT` contact values in `js/prefs.js`. After sign-off the next work is Phase 2 (Laravel back end), see docs/ROADMAP.md. Do not add front-end features without a roadmap item; port `split()` to the server instead.
 
 ## Changelog
+- Patch 9: accessibility and QA pass (dialog focus, keyboard, landmarks, contrast, touch targets, high contrast), three QA bug fixes, code split into css/ and js/ modules, 240 automated checks in tests/, demo script, device checklist and sign-off sheet; service worker shell v9; storage key unchanged.
 - Patch 8: real camera QR scanner with photo and typed fallbacks; installable app (manifest, icons, install help); offline shell service worker; low-data mode; Luganda and Swahili; Find agent and Help and support (with report a problem and admin support requests) replace the "arrives in the next patch" placeholders; Profile settings; storage key zingapay_v8.
 - Patch 7: reports and charts for admin, agent and station with CSV export; real scannable station QR with print; station daily reconciliation with admin visibility; nav changes (admin Rates tab replaced by Reports, agent Loads renamed Reports, station gets Reconcile); storage key zingapay_v7.
 - Patch 6: admin Monitor tab (search, status and station filters, suspicious flags, per-transaction allocation sheet, manual flag) and Users tab (add, search, role change, suspend/activate with effect on payments and float approval); admin overview attention card and audit log; seeded swaps now have receipt numbers, dates and rider names; storage key zingapay_v6.

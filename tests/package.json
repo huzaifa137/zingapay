@@ -1,0 +1,7 @@
+{
+  "name": "zingapay-tests",
+  "private": true,
+  "description": "Automated checks for the ZingaPay frontend prototype. Run: cd tests && npm install && npm test",
+  "scripts": { "test": "node run.js" },
+  "devDependencies": { "axe-core": "^4.10.0", "jsdom": "^25.0.0" }
+}
