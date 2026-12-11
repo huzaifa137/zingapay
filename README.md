@@ -260,9 +260,9 @@ Future development priorities:
 - Real wallet and commission accounting.
 - Production security and deployment.
 
-### Prototype progress (as of Patch 7)
+### Prototype progress (as of Patch 8)
 
-Built and clickable: sign-in with referral code, rider wallet and rewards, QR/station-code scan with battery IDs, Salamtel payment simulation, swap receipts, agent float and rider loading, float provider approvals, distributor and fleet-owner dashboards, payouts, station payments, admin rate configuration, pending/failed payment handling with retry, offline banner, notifications, and rider activity search, and admin transaction monitor (search, filters, suspicious flags, allocation view) with user management (add, role change, suspend or activate), reports with charts and CSV export, a printable station QR, and daily station reconciliation. The full checklist of what remains, with the definition of done for each phase, is in `docs/ROADMAP.md`.
+Built and clickable: sign-in with referral code, rider wallet and rewards, QR/station-code scan with battery IDs, Salamtel payment simulation, swap receipts, agent float and rider loading, float provider approvals, distributor and fleet-owner dashboards, payouts, station payments, admin rate configuration, pending/failed payment handling with retry, offline banner, notifications, and rider activity search, and admin transaction monitor (search, filters, suspicious flags, allocation view) with user management (add, role change, suspend or activate), reports with charts and CSV export, a printable station QR, daily station reconciliation, a real camera QR scanner, an installable app that opens offline, low-data mode, Luganda and Swahili, Find agent, and Help and support. The full checklist of what remains, with the definition of done for each phase, is in `docs/ROADMAP.md`.
 
 **Note:** Until backend and payment integrations are implemented and verified, all transactions, balances, commissions and rewards displayed in the prototype are illustrative and do not represent actual financial transactions.
 
@@ -328,7 +328,7 @@ ZINGAPAY/
 
 The actual directory structure may evolve as development progresses.
 
-**Current actual structure:** the prototype is flat (`index.html`, `app.css`, `app.js`, `HANDOFF.md`, `README.md`) plus `docs/DEVELOPMENT_LOG.md`. It will be split into the modules above as the code grows.
+**Current actual structure:** the prototype is flat (`index.html`, `app.css`, `app.js`, `i18n.js`, `sw.js`, `manifest.webmanifest`, `HANDOFF.md`, `README.md`) plus `assets/icons/`, `vendor/jsQR.min.js` and `docs/`. It will be split into the modules above as the code grows.
 
 ---
 

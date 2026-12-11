@@ -4,7 +4,7 @@ Repo: https://github.com/huzaifa137/zingapay (public). Read README.md first, the
 Plan and progress: docs/ROADMAP.md (what remains until each phase is done). Update this file, the log AND the roadmap checkboxes after EVERY patch. Newest changelog entry goes first.
 
 ## Patch workflow (user decision)
-The owner applies updates with ONE git patch: clone the repo, make changes, then run `git add -N . && git diff > patch-NNN-name.patch` and hand over that file. The owner runs `git apply patch-NNN-name.patch`. Always check it with `git apply --check` on a fresh clone before delivering. Do not deliver zip files.
+The owner applies updates with ONE git patch: clone the repo, make changes, then run `git add -N . && git diff > patch-NNN-name.patch` and hand over that file. The owner runs `git apply patch-NNN-name.patch`. Always check it with `git apply --check` on a fresh clone before delivering. Use `git diff --binary` (not plain `git diff`) so new images in the patch apply. Do not deliver zip files.
 
 ## Goal
 Mobile-first payment + bonus app for electric-motorcycle battery swaps in Uganda (Spiro and others).
@@ -12,10 +12,11 @@ Riders pay via **Salamtel** (MTN/Airtel later). Each payment pays a bonus pool t
 Phase 1 = frontend only (HTML/CSS/JS) simulating the future backend. Owner stack: Laravel/Blade/MySQL/jQuery, so keep logic portable.
 
 ## Files (flat layout for now)
+- `i18n.js` Luganda and Swahili text (`window.ZP_DICT`), keyed by the English string. `sw.js` service worker (bump `VERSION` every patch). `manifest.webmanifest`, `assets/icons/`, `vendor/jsQR.min.js`.
 - `index.html` shell: `.device` wrapper (centered phone frame on screens 700px+), auth, app, tab bar, pay sheet, toast, `#print` area
 - `app.css` teal fintech look (#1f6f6b to #2f8a85), amber #f5b50a accent, font Sora. Keep the global `[hidden]{display:none!important}` rule.
 - `app.js` state, `split()` engine, role views, sign-in, pay sheet (scan, select, review, PIN, processing, success, receipt)
-- `docs/DEVELOPMENT_LOG.md` running record. State lives in localStorage key `zingapay_v7` (Admin: Reset demo data clears it).
+- `docs/DEVELOPMENT_LOG.md` running record. State lives in localStorage key `zingapay_v8` (device settings live in `zingapay_prefs`) (Admin: Reset demo data clears it).
 
 ## UI rules (user decisions)
 - NO emojis anywhere. Use the inline SVG icon set `D` / `I(name)` in app.js (add new icons there).
@@ -45,10 +46,14 @@ Agents also earn 0.8% on each float load. `split(amount, mine)` is the single so
 - Admin Users tab (F17): `S.users` (agent, station, provider, distributor, owner, rider), search and role chips, Add user sheet, user sheet with stats, role change and Suspend/Activate. A suspended station cannot take payments and a suspended agent cannot be approved float. All admin actions are logged to `S.audit`.
 - Roles are switched in Profile (demo only). Payouts use `earned(role) - paid(role)` with a UGX 500 demo minimum (`MINPAY`)
 
+## Language rules (Patch 8)
+Every visible string for rider, agent, station and shared screens goes through `tr('English text')` or `tf('Text with {0}',value)`; add the Luganda and Swahili text to `i18n.js` in the same patch. For a notification that lands in a rider, agent or station inbox but is created by another role, use `tfn` instead of `tf`. Office roles (admin, provider, distributor, owner) are English only. Never name a local variable `tr` or `tf`.
+
 ## What is left
-See docs/ROADMAP.md (checklist with patch numbers, definition of done and owner decisions). Next: Patch 8 = real camera QR scanning, installable PWA with offline shell, low-data mode (F20).
+See docs/ROADMAP.md (checklist with patch numbers, definition of done and owner decisions). Phase 1 is at 21 of 23. Next: Patch 9 = F22 accessibility and QA pass, real-device testing, split the code into the README structure; and F23 demo walkthrough script and owner sign-off. Open items from Patch 8 (native language review, support contact, real-device camera and install tests) are listed in the roadmap.
 
 ## Changelog
+- Patch 8: real camera QR scanner with photo and typed fallbacks; installable app (manifest, icons, install help); offline shell service worker; low-data mode; Luganda and Swahili; Find agent and Help and support (with report a problem and admin support requests) replace the "arrives in the next patch" placeholders; Profile settings; storage key zingapay_v8.
 - Patch 7: reports and charts for admin, agent and station with CSV export; real scannable station QR with print; station daily reconciliation with admin visibility; nav changes (admin Rates tab replaced by Reports, agent Loads renamed Reports, station gets Reconcile); storage key zingapay_v7.
 - Patch 6: admin Monitor tab (search, status and station filters, suspicious flags, per-transaction allocation sheet, manual flag) and Users tab (add, search, role change, suspend/activate with effect on payments and float approval); admin overview attention card and audit log; seeded swaps now have receipt numbers, dates and rider names; storage key zingapay_v6.
 - Patch 5: pending/failed/timed-out Salamtel states with retry and cancel; offline banner that blocks payments; notifications inbox with badge; rider activity search, filter and monthly summary; storage key zingapay_v5.

@@ -7,7 +7,7 @@ Legend: [x] done, [ ] not started. P# = the patch planned to deliver it.
 
 | Phase | Items done | Status |
 |---|---|---|
-| 1. Frontend prototype (v1.0) | 19 of 23 | In progress (Patch 7 complete) |
+| 1. Frontend prototype (v1.0) | 21 of 23 | In progress (Patch 8 complete; F21 delivered early with it) |
 | 2. Backend foundation (Laravel) | 0 of 8 | Not started |
 | 3. Salamtel integration | 0 of 6 | Not started |
 | 4. Security, compliance, QA | 0 of 6 | Not started |
@@ -46,10 +46,10 @@ Legend: [x] done, [ ] not started. P# = the patch planned to deliver it.
 - [x] F17 Admin user management: onboard agents, stations, providers; suspend or activate; role assignment (P6)
 - [x] F18 Reports and charts for admin, agent and station; CSV export (P7)
 - [x] F19 Station QR display and daily reconciliation view (P7)
-- [ ] F20 Real camera QR scanning, installable PWA, offline shell, low-data mode (P8)
-- [ ] F21 Luganda (and optionally Swahili) translations (P9)
-- [ ] F22 Accessibility and QA pass, real-device testing, split code into README structure (P10)
-- [ ] F23 Demo walkthrough script and owner sign-off (P10)
+- [x] F20 Real camera QR scanning, installable PWA, offline shell, low-data mode (P8)
+- [x] F21 Luganda and Swahili translations for rider, agent and station screens; Find agent and Help screens that replaced the "arrives in the next patch" placeholders (P8, delivered together)
+- [ ] F22 Accessibility and QA pass, real-device testing, split code into README structure (P9)
+- [ ] F23 Demo walkthrough script and owner sign-off (P9)
 
 ## Phase 2: Backend foundation (Laravel + MySQL)
 
@@ -96,6 +96,13 @@ Legend: [x] done, [ ] not started. P# = the patch planned to deliver it.
 4. Which roles need KYC, and what documents are accepted?
 5. Will Spiro (or others) share swap data, or will riders and stations enter it?
 6. Licensing: is ZingaPay operating under its own license or under a partner's?
+
+## Open items inside finished frontend work (Patch 8)
+
+- Luganda and Swahili text was drafted without a native review. Have one speaker of each check every string in `i18n.js` (money terms first) before real riders see it.
+- Fill in `SUPPORT` at the top of `app.js` (phone, WhatsApp, email). Help shows a contact row only when a value is set.
+- Camera scanning, install, offline and the real station QR need testing on real low-end Android phones and an iPhone (part of F22).
+- Find agent uses demo places and distances (`FA` and `STATIONS` in `app.js`); the real list comes from the backend.
 
 ## Placeholder values in the prototype (change in Admin or code)
 

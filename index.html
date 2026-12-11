@@ -2,17 +2,25 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1f6f6b">
+<meta name="description" content="Pay for battery swaps and earn on every ride.">
 <title>ZingaPay · Battery swap payments</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ZingaPay">
 <link rel="stylesheet" href="app.css"></head>
 <body>
 <div class="device">
 <div id="auth" class="auth" hidden></div>
-<div id="net" class="net" role="status" hidden>You are offline. Payments are paused.</div>
+<div id="net" class="net" role="status" hidden></div>
 <div id="app"></div>
 <nav id="nav" class="tabs" aria-label="Main" hidden></nav>
 <div id="sheet" class="sheet" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
 <div id="toast" class="toast" role="status"></div>
 </div>
 <div id="print"></div>
+<script src="i18n.js"></script>
 <script src="app.js"></script></body></html>
